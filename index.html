@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPD LoggerX v16</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>OPD LoggerX <span>v16</span></h1>
+        <div class="subtitle">Offline daily OPD data logger</div>
+      </div>
+      <button id="settingsBtn" class="ghost small">Doctor</button>
+    </header>
+
+    <section class="daybar card">
+      <div class="field">
+        <label for="workDate">Selected Day</label>
+        <input type="date" id="workDate" />
+      </div>
+      <div class="field doctor-pill">
+        <label>Doctor</label>
+        <div id="doctorDisplay">Not set</div>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="entry">New/Edit</button>
+      <button class="tab" data-tab="summary">Daily Summary</button>
+      <button class="tab" data-tab="export">Daily Records / Export</button>
+    </nav>
+
+    <main>
+      <section id="entry" class="tab-panel active">
+        <div class="card compact-grid">
+          <div class="field">
+            <label for="patientId">Patient ID</label>
+            <input id="patientId" type="text" inputmode="numeric" maxlength="3" placeholder="e.g. 123" />
+          </div>
+          <div class="field">
+            <label>Gender</label>
+            <div class="chips" id="genderGroup"></div>
+          </div>
+          <div class="field full">
+            <label>Age Group</label>
+            <div class="chips" id="ageGroup"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Diagnosis (choose up to 2)</div>
+          <div id="diagnosisGrid" class="diagnosis-grid"></div>
+        </div>
+
+        <div class="card compact-grid two-col-mobile">
+          <div class="field">
+            <label>Surgical WW Status</label>
+            <div class="chips" id="wwGroup"></div>
+            <div class="hint">Enabled only when a surgical diagnosis is selected.</div>
+          </div>
+          <div class="field">
+            <label>Disposition</label>
+            <div class="chips" id="dispositionGroup"></div>
+          </div>
+        </div>
+
+        <div class="action-row sticky-bottom">
+          <button id="saveBtn" class="primary">Save & New</button>
+          <button id="resetBtn" class="ghost">Reset</button>
+        </div>
+      </section>
+
+      <section id="summary" class="tab-panel">
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="card">
+          <div class="section-title">Age × Gender</div>
+          <div id="ageSummary" class="summary-table"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Pathology Counts</div>
+          <div id="pathologySummary" class="two-column-summary"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Disposition Counts</div>
+          <div id="dispositionSummary" class="two-column-summary"></div>
+        </div>
+      </section>
+
+      <section id="export" class="tab-panel">
+        <div class="card export-actions">
+          <button id="exportXlsxBtn" class="primary">Export Selected Day to XLSX</button>
+          <button id="backupBtn" class="ghost">Backup JSON</button>
+          <label class="ghost upload-btn">Restore JSON<input id="restoreInput" type="file" accept="application/json" hidden /></label>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Records for Selected Day</div>
+          <div id="dailyRecordCount" class="hint"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Patient ID</th>
+                  <th>Gender</th>
+                  <th>Age</th>
+                  <th>Dx</th>
+                  <th>Cat</th>
+                  <th>WW</th>
+                  <th>Disposition</th>
+                  <th>Edit</th>
+                  <th>Delete</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="doctorDialog">
+    <form method="dialog" class="dialog-card">
+      <h2>Doctor Name</h2>
+      <p>Enter it once. The app will save it on this phone and include it in exports.</p>
+      <input id="doctorNameInput" type="text" maxlength="60" placeholder="Doctor name" />
+      <div class="action-row">
+        <button value="cancel" class="ghost">Cancel</button>
+        <button id="saveDoctorBtn" value="default" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./lib/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
